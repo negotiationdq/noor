@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نور — التطبيق اتشال</title>
+<style>
+  html,body{height:100%;margin:0;background:#0b3d2e;color:#f2f0e9;font-family:system-ui,"Cairo",sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+  p{font-size:20px;line-height:1.8;padding:0 24px}
+</style>
+<p>التطبيق ده اتشال من النت.</p>
+<script>
+  (async () => {
+    try {
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        for (const r of regs) {
+          if (r.scope.includes("/noor/")) { try { await r.unregister(); } catch (e) {} }
+        }
+      }
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k.startsWith("noor-")).map((k) => caches.delete(k)));
+    } catch (e) {}
+  })();
+</script>
+</html>
